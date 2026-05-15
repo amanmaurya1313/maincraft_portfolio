@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Portfolio</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:#0f172a;
+  color:#fff;
+}
+
+/* NAVBAR */
+header{
+  position:fixed;
+  width:100%;
+  top:0;
+  background:rgba(0,0,0,0.7);
+  backdrop-filter:blur(10px);
+  display:flex;
+  justify-content:space-between;
+  padding:15px 8%;
+  z-index:1000;
+}
+
+.logo{
+  font-family:'Press Start 2P',cursive;
+  font-size:12px;
+  color:#22c55e;
+}
+
+nav a{
+  color:white;
+  margin-left:20px;
+  text-decoration:none;
+  transition:0.3s;
+}
+
+nav a:hover{
+  color:#22c55e;
+}
+
+/* HERO */
+.hero{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  background:linear-gradient(135deg,#020617,#14532d);
+  flex-direction:column;
+}
+
+.hero h1{
+  font-size:40px;
+  font-weight:600;
+  animation:fadeUp 1s ease;
+}
+
+.hero span{
+  color:#22c55e;
+}
+
+.hero p{
+  margin:20px 0;
+  animation:fadeUp 1.5s ease;
+}
+
+.btn{
+  padding:12px 25px;
+  background:#22c55e;
+  color:black;
+  border-radius:6px;
+  text-decoration:none;
+  transition:0.3s;
+}
+
+.btn:hover{
+  transform:scale(1.1);
+  background:#16a34a;
+}
+
+/* SECTION */
+section{
+  padding:100px 8%;
+}
+
+/* ABOUT */
+.about{
+  text-align:center;
+}
+
+.about p{
+  max-width:600px;
+  margin:20px auto;
+  opacity:0.8;
+}
+
+/* PROJECTS */
+.projects{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+
+.card{
+  background:#1e293b;
+  padding:25px;
+  border-radius:10px;
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:translateY(-10px);
+  background:#14532d;
+}
+
+.card h3{
+  margin-bottom:10px;
+}
+
+/* CONTACT */
+.contact{
+  text-align:center;
+}
+
+.contact a{
+  display:inline-block;
+  margin:10px;
+  color:#22c55e;
+  text-decoration:none;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:20px;
+  background:black;
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp{
+  from{
+    opacity:0;
+    transform:translateY(40px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* SCROLL ANIMATION */
+.fade{
+  opacity:0;
+  transform:translateY(40px);
+  transition:1s;
+}
+
+.fade.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .hero h1{
+    font-size:26px;
+  }
+
+  nav a{
+    margin-left:10px;
+    font-size:14px;
+  }
+}
+  
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">MAINCRAFT</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <h1>Hi, I'm <span>Aman</span></h1>
+  <p>Building Creative Digital Worlds 🚀</p>
+  <a href="#projects" class="btn">View Work</a>
+</section>
+
+<!-- ABOUT -->
+<section class="about fade" id="about">
+  <h2>About Me</h2>
+  <p>
+    I am a passionate web developer/designer who loves creating modern, responsive and visually stunning websites.
+    Inspired by Minecraft creativity, I blend design with functionality to build unique experiences.
+  </p>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <h2 style="text-align:center;margin-bottom:40px;">Projects</h2>
+  <div class="projects">
+    
+    <div class="card fade">
+      <h3>Landing Page</h3>
+      <p>Modern responsive landing page using HTML & CSS.</p>
+    </div>
+
+    <div class="card fade">
+      <h3>Portfolio Website</h3>
+      <p>Personal portfolio showcasing skills and projects.</p>
+    </div>
+
+    <div class="card fade">
+      <h3>UI Design</h3>
+      <p>Creative UI designs with animations and interactions.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact fade" id="contact">
+  <h2>Contact Me</h2>
+  <p>Email: aman.maurya1313@gmail.com</p>
+  <a href="https://www.linkedin.com/in/aman-maurya-504b15296" target="_blank">LinkedIn</a>
+  <a href="https://github.com/amanmaurya1313" target="_blank">GitHub</a>
+</section>
+
+<footer>
+  <p>© 2026 Maincraft Technologies | All Rights Reserved</p>
+</footer>
+
+<script>
+/* Scroll Animation */
+const faders = document.querySelectorAll('.fade');
+
+window.addEventListener('scroll', () => {
+  faders.forEach(el => {
+    const top = el.getBoundingClientRect().top;
+    if(top < window.innerHeight - 100){
+      el.classList.add('show');
+    }
+  });
+});
+</script>
+
+</body>
+</html>
